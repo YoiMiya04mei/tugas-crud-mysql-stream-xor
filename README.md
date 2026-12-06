@@ -90,10 +90,32 @@ Seluruh field sensitif tersebut **dienkripsi di sisi aplikasi sebelum dikirim ke
 - **PHP 8.0+** dengan ekstensi `pdo_mysql` aktif (sudah tersedia pada paket XAMPP).
 - **MySQL** atau **MariaDB** (misalnya melalui XAMPP Control Panel).
 
-### Langkah 1 — Jalankan MySQL & Impor Dump Database
-Pastikan layanan **MySQL** sudah berjalan (klik **Start** pada modul MySQL di XAMPP Control Panel) dan jalankan perintah berikut dari direktori root proyek:
+### Langkah 1 — Unduh atau Clone Proyek
+Sebagai contoh, simpan atau ekstrak repositori ini ke folder **Downloads** (`tugas-crud-mysql-stream-xor`):
+- **Melalui Download ZIP:** Klik **Code → Download ZIP** di GitHub, lalu ekstrak ke `Downloads\tugas-crud-mysql-stream-xor`.
+- **Melalui Git CLI:**
+  ```bash
+  cd ~/Downloads
+  git clone https://github.com/YoiMiya04mei/tugas-crud-mysql-stream-xor.git
+  ```
 
-**Opsi A — Melalui Command Prompt (`cmd.exe`) XAMPP:**
+### Langkah 2 — Masuk ke Direktori Proyek di Terminal
+Pastikan terminal aktif berada di dalam folder hasil ekstrak/clone (bukan di folder `Users\<nama>`), atau buka folder `Downloads\tugas-crud-mysql-stream-xor` di File Explorer lalu ketik `cmd` / `powershell` pada *address bar*:
+
+**Command Prompt (`cmd.exe`):**
+```cmd
+cd /d "%USERPROFILE%\Downloads\tugas-crud-mysql-stream-xor"
+```
+
+**Windows PowerShell:**
+```powershell
+cd "$HOME\Downloads\tugas-crud-mysql-stream-xor"
+```
+
+### Langkah 3 — Jalankan MySQL & Impor Dump Database
+Pastikan modul **MySQL** di **XAMPP Control Panel** sudah menyala (**Start** hingga berstatus hijau), lalu impor file dump dari dalam direktori proyek:
+
+**Opsi A — Melalui Command Prompt (`cmd.exe`):**
 ```cmd
 C:\xampp\mysql\bin\mysql.exe -u root < database\dump_db_kriptografi.sql
 ```
@@ -104,12 +126,12 @@ Get-Content database\dump_db_kriptografi.sql -Raw | C:\xampp\mysql\bin\mysql.exe
 ```
 *(Di Linux/macOS atau Git Bash: `mysql -u root -p < database/dump_db_kriptografi.sql`)*
 
-**Opsi C — Melalui phpMyAdmin:**
+**Opsi C — Melalui phpMyAdmin (Tanpa Terminal):**
 1. Buka `http://localhost/phpmyadmin`.
-2. Klik tab **Import** (atau buat database bernama `db_kriptografi_xor` terlebih dahulu jika diperlukan).
-3. Pilih file `database/dump_db_kriptografi.sql` lalu klik **Import / Go**.
+2. Klik tab **Import**.
+3. Pilih file `Downloads\tugas-crud-mysql-stream-xor\database\dump_db_kriptografi.sql`, lalu klik **Import / Go**.
 
-### Langkah 2 — Sesuaikan Konfigurasi Database (Jika Diperlukan)
+### Langkah 4 — Sesuaikan Konfigurasi Database (Jika Diperlukan)
 Secara default, `config/database.php` menggunakan konfigurasi standar XAMPP:
 - Host: `127.0.0.1`
 - Port: `3306`
@@ -119,29 +141,30 @@ Secara default, `config/database.php` menggunakan konfigurasi standar XAMPP:
 
 Jika MySQL Anda menggunakan kredensial berbeda, ubah nilai default di `config/database.php` atau atur *environment variable* `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, dan `DB_PASS`.
 
-### Langkah 3 — Jalankan Server Aplikasi
+### Langkah 5 — Jalankan Server Aplikasi
 
 **Opsi A — Menggunakan PHP Built-in Server (Direkomendasikan):**
-Jalankan perintah berikut dari direktori root proyek:
-```powershell
+Dari dalam folder proyek (`Downloads\tugas-crud-mysql-stream-xor`), jalankan:
+```cmd
 C:\xampp\php\php.exe -S 127.0.0.1:8000 -t public
 ```
-Lalu buka browser dan akses: **http://127.0.0.1:8000**
+Biarkan jendela terminal tetap terbuka, lalu buka browser dan akses: **http://127.0.0.1:8000**
 
 **Opsi B — Menggunakan Apache XAMPP (`htdocs`):**
-1. Salin atau letakkan folder proyek ini ke dalam `C:\xampp\htdocs\tugas-crud-xor`.
+1. Salin folder `tugas-crud-mysql-stream-xor` dari `Downloads` ke `C:\xampp\htdocs\tugas-crud-mysql-stream-xor`.
 2. Jalankan **Apache** dan **MySQL** di XAMPP Control Panel.
-3. Buka browser dan akses: **http://localhost/tugas-crud-xor/public/**
+3. Buka browser dan akses: **http://localhost/tugas-crud-mysql-stream-xor/public/**
 
-### Langkah 4 — Cara Menguji Simulasi di Aplikasi
+### Langkah 6 — Cara Menguji Simulasi di Aplikasi
 1. Pada panel **Manajemen Kunci Simetris Aktif**, kunci bawaan untuk 4 data dump awal adalah **`UNSIA-KRIPTO-2026`**.
 2. Ubah **Mode Tampilan Data** ke **Ciphertext MySQL** atau **Bandingkan** untuk melihat bahwa isi kolom di database MySQL benar-benar berupa *ciphertext* Base64.
 3. Klik **Uji Kunci Salah** untuk melihat simulasi saat seseorang mencoba membaca data tanpa kunci yang benar (status berubah menjadi **Kunci Salah** dan hasil dekripsi menjadi acak). Klik **Kunci Default** untuk mengembalikan pembacaan normal.
 4. Uji proses **Create**, **Update**, **Inspeksi XOR**, **Delete**, dan **Rotasi Kunci (KMS)** langsung dari antarmuka.
 5. Buka tab **2. Simulator Stream XOR (Bit-by-Bit)** dan klik **Muat Contoh Klasik (HELLO + XMCKL)** untuk memverifikasi perhitungan biner XOR.
 
-### Langkah 5 — Menjalankan Pengujian Otomatis (Opsional)
-```powershell
+### Pengujian Otomatis (Opsional)
+Dari dalam folder proyek, jalankan:
+```cmd
 C:\xampp\php\php.exe tests\run_tests.php
 ```
 *(Catatan: skrip uji akan mereset data contoh di `db_kriptografi_xor` setelah menguji seluruh alur CRUD.)*
@@ -150,11 +173,4 @@ C:\xampp\php\php.exe tests\run_tests.php
 
 ## 4. Repositori GitHub
 
-Repositori ini dihosting pada:
-- **https://github.com/YoiMiya04mei/tugas-crud-mysql-stream-xor**
-
-Untuk mengkloning proyek ini di mesin baru:
-```bash
-git clone https://github.com/YoiMiya04mei/tugas-crud-mysql-stream-xor.git
-cd tugas-crud-mysql-stream-xor
-```
+- **URL Repositori:** https://github.com/YoiMiya04mei/tugas-crud-mysql-stream-xor
