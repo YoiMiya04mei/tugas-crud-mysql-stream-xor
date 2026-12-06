@@ -91,17 +91,15 @@ Seluruh field sensitif tersebut **dienkripsi di sisi aplikasi sebelum dikirim ke
 - **MySQL** atau **MariaDB** (misalnya melalui XAMPP Control Panel).
 
 ### Langkah 1 — Jalankan MySQL & Impor Dump Database
-Pastikan layanan **MySQL** sudah berjalan (klik **Start** pada modul MySQL di XAMPP Control Panel) dan terminal sudah berada di direktori proyek:
+Pastikan layanan **MySQL** sudah berjalan (klik **Start** pada modul MySQL di XAMPP Control Panel) dan jalankan perintah berikut dari direktori root proyek:
 
 **Opsi A — Melalui Command Prompt (`cmd.exe`) XAMPP:**
 ```cmd
-cd "C:\Users\permadi pratama\OneDrive\文档\Project antigravity\Tugas - CRUD Database"
 C:\xampp\mysql\bin\mysql.exe -u root < database\dump_db_kriptografi.sql
 ```
 
 **Opsi B — Melalui Windows PowerShell:**
 ```powershell
-cd "C:\Users\permadi pratama\OneDrive\文档\Project antigravity\Tugas - CRUD Database"
 Get-Content database\dump_db_kriptografi.sql -Raw | C:\xampp\mysql\bin\mysql.exe -u root
 ```
 *(Di Linux/macOS atau Git Bash: `mysql -u root -p < database/dump_db_kriptografi.sql`)*
