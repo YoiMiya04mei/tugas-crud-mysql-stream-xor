@@ -1,6 +1,6 @@
 -- =============================================================================
--- Skema Database: Tugas Sesi 6 - Implementasi Kriptografi (Stream XOR)
--- Referensi Materi: Sesi 4 (Stream Cipher XOR) & Sesi 6 (UU No. 27/2022 PDP)
+-- Skema Database: Implementasi Kriptografi Simetris (Stream XOR)
+-- Referensi Konsep: Stream Cipher XOR & Perlindungan Data Pribadi (UU No. 27/2022 PDP)
 -- =============================================================================
 
 CREATE DATABASE IF NOT EXISTS `db_kriptografi_xor`

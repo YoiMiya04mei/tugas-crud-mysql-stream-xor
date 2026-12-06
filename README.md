@@ -1,12 +1,12 @@
 # Simulasi CRUD Database MySQL dengan Kriptografi Simetris Stream XOR
 
-Aplikasi web berbasis **PHP 8 + MySQL (MariaDB)** untuk mensimulasikan proses **CRUD (Create, Read, Update, Delete)** dalam melindungi Data Pribadi (*Data at Rest*) menggunakan algoritma **kriptografi simetris Stream Cipher XOR**, sesuai materi kuliah **Kriptografi & Steganografi (Sesi 4 & Sesi 6)**.
+Aplikasi web berbasis **PHP 8 + MySQL (MariaDB)** untuk mensimulasikan proses **CRUD (Create, Read, Update, Delete)** dalam melindungi Data Pribadi (*Data at Rest*) menggunakan algoritma **kriptografi simetris Stream Cipher XOR**, sesuai materi kuliah **Kriptografi & Steganografi**.
 
 ---
 
 ## 1. Konsep Kriptografi yang Diimplementasikan
 
-### A. Stream Cipher dengan Operasi XOR (Sesi 4)
+### A. Stream Cipher dengan Operasi XOR
 Setiap byte data plaintext $P_i$ (UTF-8 / ASCII) dienkripsi satu per satu dengan byte *keystream* yang diulang secara siklik dari kunci rahasia $K$:
 
 $$C_i = P_i \oplus K_{i \bmod |K|}$$
@@ -15,7 +15,7 @@ Karena operasi XOR bersifat simetris dan involutif ($A \oplus B \oplus B = A$), 
 
 $$P_i = C_i \oplus K_{i \bmod |K|}$$
 
-Contoh verifikasi dari Slide Sesi 4 (`HELLO` dengan kunci `XMCKL`):
+Contoh verifikasi klasik (`HELLO` dengan kunci `XMCKL`):
 - Plaintext ASCII: `72, 69, 76, 76, 79`
 - Keystream ASCII: `88, 77, 67, 75, 76`
 - Hasil XOR desimal: `16 (DLE), 8 (BS), 15 (SI), 7 (BEL), 3 (ETX)`
@@ -24,7 +24,7 @@ Contoh verifikasi dari Slide Sesi 4 (`HELLO` dengan kunci `XMCKL`):
 > **Mengapa hasil XOR disimpan dalam format Base64 di MySQL?**
 > Byte mentah hasil XOR sering menghasilkan karakter kontrol non-cetak (ASCII `0–31` atau `127`) maupun byte biner non-UTF-8 yang dapat terpotong atau rusak bila langsung disimpan ke kolom teks SQL. Encoding **Base64** memastikan *ciphertext* tersimpan utuh di kolom `TEXT` MySQL.
 
-### B. Perlindungan Data Pribadi & Key Management (Sesi 6)
+### B. Perlindungan Data Pribadi & Key Management
 Mengacu pada klasifikasi **UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (PDP)**, aplikasi mengelola data:
 - **Bersifat Umum**: Nama lengkap dan identitas dasar.
 - **Bersifat Spesifik**: Informasi kesehatan, informasi keuangan pribadi, NIK, telepon, dan catatan pribadi.
@@ -79,7 +79,7 @@ Seluruh field sensitif tersebut **dienkripsi di sisi aplikasi sebelum dikirim ke
 4. **`public/index.php`, `public/assets/app.css`, `public/assets/app.js`**
    - Menyediakan **3 tab utama**:
      1. **Simulasi CRUD MySQL**: Mendukung 3 mode tampilan (*Terdekripsi*, *Ciphertext MySQL At Rest*, dan *Bandingkan*), preset uji kunci (*Default*, *XMCKL*, dan *Kunci Salah*), modal Tambah/Ubah/Hapus, serta **Inspeksi XOR** per kolom record.
-     2. **Simulator Stream XOR (Bit-by-Bit)**: Sandbox interaktif untuk menguji operasi XOR per byte (termasuk preset contoh Slide Sesi 4 `HELLO` + `XMCKL`).
+     2. **Simulator Stream XOR (Bit-by-Bit)**: Sandbox interaktif untuk menguji operasi XOR per byte (termasuk preset contoh klasik `HELLO` + `XMCKL`).
      3. **Log Audit & Arsitektur**: Menampilkan riwayat aktivitas CRUD dari MySQL beserta ringkasan konsep *Three States of Data*.
 
 ---
@@ -133,7 +133,7 @@ Lalu buka browser dan akses: **http://127.0.0.1:8000**
 2. Ubah **Mode Tampilan Data** ke **Ciphertext MySQL** atau **Bandingkan** untuk melihat bahwa isi kolom di database MySQL benar-benar berupa *ciphertext* Base64.
 3. Klik **Uji Kunci Salah** untuk melihat simulasi saat seseorang mencoba membaca data tanpa kunci yang benar (status berubah menjadi **Kunci Salah** dan hasil dekripsi menjadi acak). Klik **Kunci Default** untuk mengembalikan pembacaan normal.
 4. Uji proses **Create**, **Update**, **Inspeksi XOR**, **Delete**, dan **Rotasi Kunci (KMS)** langsung dari antarmuka.
-5. Buka tab **2. Simulator Stream XOR (Bit-by-Bit)** dan klik **Muat Contoh Slide Sesi 4 (HELLO + XMCKL)** untuk memverifikasi perhitungan biner XOR sesuai materi kuliah.
+5. Buka tab **2. Simulator Stream XOR (Bit-by-Bit)** dan klik **Muat Contoh Klasik (HELLO + XMCKL)** untuk memverifikasi perhitungan biner XOR.
 
 ### Langkah 5 — Menjalankan Pengujian Otomatis (Opsional)
 ```powershell

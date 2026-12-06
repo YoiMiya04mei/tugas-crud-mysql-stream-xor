@@ -24,7 +24,7 @@ $csrfToken = $_SESSION['csrf_token'];
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand-group">
-        <span class="badge-course">Kriptografi &amp; Steganografi · Sesi 6</span>
+        <span class="badge-course">Kriptografi &amp; Steganografi · Implementasi Stream XOR</span>
         <h1>Simulasi CRUD MySQL dengan Kriptografi Simetris Stream XOR</h1>
         <p class="subtitle">
           Perlindungan Data Pribadi (UU No. 27 Tahun 2022) — Data dienkripsi <em>byte-by-byte</em>
@@ -280,7 +280,7 @@ $csrfToken = $_SESSION['csrf_token'];
               </p>
             </div>
             <button type="button" class="btn btn-outline" id="btn-load-slide-example">
-              Muat Contoh Slide Sesi 4 (HELLO + XMCKL)
+              Muat Contoh Klasik (HELLO + XMCKL)
             </button>
           </div>
 

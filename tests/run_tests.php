@@ -33,12 +33,12 @@ function assertSameValue($expected, $actual, string $label): void
 echo "=== 1. UNIT TEST: StreamXorCipher ===\n";
 
 $slideSim = StreamXorCipher::inspectEncryption('HELLO', 'XMCKL');
-assertSameValue('10080F0703', $slideSim['ciphertext_hex'], 'Slide Sesi 4 HELLO XOR XMCKL hex == 10080F0703');
-assertSameValue('EAgPBwM=', $slideSim['ciphertext_base64'], 'Slide Sesi 4 HELLO XOR XMCKL Base64 == EAgPBwM=');
+assertSameValue('10080F0703', $slideSim['ciphertext_hex'], 'Contoh klasik HELLO XOR XMCKL hex == 10080F0703');
+assertSameValue('EAgPBwM=', $slideSim['ciphertext_base64'], 'Contoh klasik HELLO XOR XMCKL Base64 == EAgPBwM=');
 assertSameValue(
     ['DLE', 'BS', 'SI', 'BEL', 'ETX'],
     array_column($slideSim['steps'], 'output_label'),
-    'Slide Sesi 4 control labels == [DLE, BS, SI, BEL, ETX]'
+    'Contoh klasik control labels == [DLE, BS, SI, BEL, ETX]'
 );
 assertSameValue('HELLO', StreamXorCipher::decryptRaw('EAgPBwM=', 'XMCKL'), 'Dekripsi kembali menghasilkan HELLO');
 

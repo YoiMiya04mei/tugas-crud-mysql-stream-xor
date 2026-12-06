@@ -5,7 +5,7 @@ declare(strict_types=1);
 /**
  * Implementasi Kriptografi Simetris Stream Cipher dengan Operasi XOR.
  *
- * Prinsip kerja (mengacu Sesi 4 - Kriptografi Symmetric):
+ * Prinsip kerja Kriptografi Simetris (Stream Cipher XOR):
  * - Enkripsi : C[i] = P[i] XOR K[i mod |K|]
  * - Dekripsi : P[i] = C[i] XOR K[i mod |K|]
  *
