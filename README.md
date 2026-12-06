@@ -144,7 +144,7 @@ Jika MySQL Anda menggunakan kredensial berbeda, ubah nilai default di `config/da
 ### Langkah 5 — Jalankan Server Aplikasi
 
 **Opsi A — Menggunakan PHP Built-in Server (Direkomendasikan):**
-Jalankan perintah berikut sesuai terminal yang Anda pakai *(tetap berfungsi meski terminal belum berpindah dari `Users\<nama>`)**:
+Jalankan perintah berikut sesuai terminal yang Anda pakai *(tetap berfungsi meski terminal belum berpindah dari `Users\<nama>`)*:
 
 - **Command Prompt (`cmd.exe`):**
   ```cmd
