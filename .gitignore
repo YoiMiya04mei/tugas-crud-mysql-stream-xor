@@ -1,0 +1,12 @@
+# Environment & editor files
+.env
+.DS_Store
+Thumbs.db
+*.log
+
+# Composer vendor (jika digunakan di kemudian hari)
+/vendor/
+
+# IDE directories
+.vscode/
+.idea/
