@@ -143,11 +143,13 @@ C:\xampp\php\php.exe tests\run_tests.php
 
 ---
 
-## 4. Mengunggah ke GitHub / GitLab
+## 4. Repositori GitHub
 
-Jika repositori remote belum ditautkan, buat repositori baru di GitHub/GitLab lalu jalankan:
+Repositori ini dihosting pada:
+- **https://github.com/YoiMiya04mei/tugas-crud-mysql-stream-xor**
+
+Untuk mengkloning proyek ini di mesin baru:
 ```bash
-git remote add origin https://github.com/<username>/<nama-repo>.git
-git branch -M main
-git push -u origin main
+git clone https://github.com/YoiMiya04mei/tugas-crud-mysql-stream-xor.git
+cd tugas-crud-mysql-stream-xor
 ```
